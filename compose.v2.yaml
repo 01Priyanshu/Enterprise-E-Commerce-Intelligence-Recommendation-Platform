@@ -1,0 +1,34 @@
+services:
+  retail-intelligence:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+
+    image: retail-intelligence:v2
+
+    container_name: retail-intelligence-v2
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    volumes:
+      - ./reports:/app/reports:ro
+      - ./data/features:/app/data/features:ro
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    read_only: true
+
+    tmpfs:
+      - /tmp
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+**
+
+!Dockerfile
+!requirements-v2.txt
+!requirements-v2-dev.txt
+!requirements-v2-linux.lock
+
+!retail_v2/
+!retail_v2/**
+
+!tests/
+!tests/**
+
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.ruff_cache/
