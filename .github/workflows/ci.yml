@@ -1,0 +1,103 @@
+name: Retail Intelligence CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Linux Build and Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+
+      - name: Build testing image
+        run: |
+          docker build \
+            --target test \
+            -t retail-intelligence:test .
+
+      - name: Validate dependency integrity
+        run: |
+          docker run --rm \
+            retail-intelligence:test \
+            python -m pip check
+
+      - name: Validate code quality
+        run: |
+          docker run --rm \
+            retail-intelligence:test \
+            ruff check --no-cache retail_v2/ tests/
+
+      - name: Run automated tests
+        run: |
+          docker run --rm \
+            retail-intelligence:test \
+            python -m pytest tests/ \
+            -q -p no:cacheprovider
+
+      - name: Validate pipeline entry point
+        run: |
+          docker run --rm \
+            retail-intelligence:test \
+            python -m retail_v2.pipeline --dry-run
+
+      - name: Build runtime image
+        run: |
+          docker build \
+            --target runtime \
+            -t retail-intelligence:v2 .
+
+      - name: Validate non-root runtime
+        run: |
+          docker run --rm \
+            retail-intelligence:v2 \
+            python -c "import os; assert os.getuid() != 0"
+
+      - name: Smoke test runtime application
+        run: |
+          docker run -d \
+            --name retail-smoke \
+            -p 127.0.0.1:8001:8000 \
+            retail-intelligence:v2
+
+          trap 'docker logs retail-smoke; docker rm -f retail-smoke' EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent \
+              http://127.0.0.1:8001/api/health; then
+
+              curl --fail --silent \
+                http://127.0.0.1:8001/ > /dev/null
+
+              curl --fail --silent \
+                http://127.0.0.1:8001/api/docs > /dev/null
+
+              curl --fail --silent \
+                http://127.0.0.1:8001/api/readiness
+
+              echo "Runtime smoke test passed."
+              exit 0
+            fi
+
+            sleep 2
+          done
+
+          echo "Runtime health check failed."
+          exit 1

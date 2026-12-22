@@ -1,0 +1,122 @@
+{
+  "data_policy": {
+    "as_of_exclusive": "2011-12-10T00:00:00",
+    "input_rows": 1067371,
+    "rows_before_cutoff": 1067371,
+    "eligible_purchase_rows": 805549,
+    "duplicate_candidates_excluded": 26124,
+    "nonstandard_product_codes_excluded": 2848,
+    "selected_rows": 776577,
+    "selected_customers": 5852,
+    "selected_products": 4619,
+    "notes": [
+      "Exact duplicate candidates excluded for modeling.",
+      "Merchandise eligibility uses a conservative code heuristic.",
+      "Only transactions strictly before the cutoff are included.",
+      "Gross purchase value is not customer profit or net revenue."
+    ]
+  },
+  "top_k": 10,
+  "selected_method": "item_cosine",
+  "selection_metric": "ndcg@10",
+  "validation": {
+    "training_cutoff": "2011-06-01",
+    "evaluation_end_exclusive": "2011-09-01",
+    "training_rows": 528577,
+    "future_rows": 79977,
+    "training_customers": 4908,
+    "training_products": 4224,
+    "evaluated_customers": 1528,
+    "cold_start_customers_excluded": 316,
+    "no_novel_product_customers_excluded": 100,
+    "target_customer_product_pairs": 32230,
+    "unseen_catalog_target_pairs": 5695,
+    "results": {
+      "popularity": {
+        "precision@10": 0.039332,
+        "recall@10": 0.024235,
+        "ndcg@10": 0.042859,
+        "hit_rate@10": 0.295157,
+        "catalog_coverage_pct": 1.7992
+      },
+      "item_cosine": {
+        "precision@10": 0.062369,
+        "recall@10": 0.044085,
+        "ndcg@10": 0.076911,
+        "hit_rate@10": 0.374346,
+        "catalog_coverage_pct": 14.8674
+      },
+      "hybrid_20": {
+        "precision@10": 0.058181,
+        "recall@10": 0.039102,
+        "ndcg@10": 0.069021,
+        "hit_rate@10": 0.361257,
+        "catalog_coverage_pct": 10.535
+      },
+      "hybrid_50": {
+        "precision@10": 0.050458,
+        "recall@10": 0.031568,
+        "ndcg@10": 0.055013,
+        "hit_rate@10": 0.348822,
+        "catalog_coverage_pct": 4.0956
+      }
+    }
+  },
+  "test": {
+    "training_cutoff": "2011-09-01",
+    "evaluation_end_exclusive": "2011-12-01",
+    "training_rows": 608554,
+    "future_rows": 151059,
+    "training_customers": 5224,
+    "training_products": 4403,
+    "evaluated_customers": 2158,
+    "cold_start_customers_excluded": 600,
+    "no_novel_product_customers_excluded": 87,
+    "target_customer_product_pairs": 63557,
+    "unseen_catalog_target_pairs": 9609,
+    "results": {
+      "popularity": {
+        "precision@10": 0.041196,
+        "recall@10": 0.017366,
+        "ndcg@10": 0.043949,
+        "hit_rate@10": 0.291474,
+        "catalog_coverage_pct": 1.7488
+      },
+      "item_cosine": {
+        "precision@10": 0.061492,
+        "recall@10": 0.033242,
+        "ndcg@10": 0.070902,
+        "hit_rate@10": 0.362836,
+        "catalog_coverage_pct": 17.5108
+      },
+      "hybrid_20": {
+        "precision@10": 0.054866,
+        "recall@10": 0.028221,
+        "ndcg@10": 0.061936,
+        "hit_rate@10": 0.339203,
+        "catalog_coverage_pct": 13.2864
+      },
+      "hybrid_50": {
+        "precision@10": 0.048749,
+        "recall@10": 0.021691,
+        "ndcg@10": 0.051185,
+        "hit_rate@10": 0.324374,
+        "catalog_coverage_pct": 4.4288
+      }
+    }
+  },
+  "test_ndcg_improvement_pct": 61.3279,
+  "latest_recommendations": {
+    "as_of": "2011-12-10T00:00:00",
+    "customers": 3471,
+    "recommendation_rows": 34710
+  },
+  "notes": [
+    "Training uses purchases before each cutoff.",
+    "Previously purchased products are excluded.",
+    "Cold-start customers are reported separately.",
+    "Future novel products unavailable in the training catalog remain in the relevance denominator.",
+    "Model selection uses validation NDCG only.",
+    "Offline ranking quality does not establish conversion uplift."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "sample_rows": 50000,
+  "defect_types": 5,
+  "injected_defects": 5000,
+  "detected_defects": 5000,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "seed": 42,
+  "rules": {
+    "missing_customer": {
+      "injected": 1000,
+      "true_positives": 1000,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "invalid_identifier": {
+      "injected": 1000,
+      "true_positives": 1000,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "invalid_price": {
+      "injected": 1000,
+      "true_positives": 1000,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "invalid_quantity": {
+      "injected": 1000,
+      "true_positives": 1000,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "invalid_date": {
+      "injected": 1000,
+      "true_positives": 1000,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    }
+  },
+  "methodology": "Known field-level defects injected into an initially clean real-data sample."
+}

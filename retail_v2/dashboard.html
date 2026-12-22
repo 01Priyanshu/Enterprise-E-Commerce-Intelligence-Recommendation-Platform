@@ -1,0 +1,1396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Intelligence | Analytics Workspace</title>
+<script src="/assets/plotly.js"></script>
+
+<style>
+:root {
+    --navy: #142238;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --border: #dee6ef;
+    --text: #172b42;
+    --muted: #64748b;
+    --blue: #2563eb;
+    --teal: #0f9f91;
+    --green: #15803d;
+    --red: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.shell {
+    display: grid;
+    grid-template-columns: 254px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+aside {
+    background: var(--navy);
+    color: #cbd5e1;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 32px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    color: white;
+    background: #2563eb;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand strong {
+    display: block;
+    color: white;
+    font-size: 15px;
+}
+
+.brand small { color: #94a3b8; }
+
+.nav-label {
+    color: #8498b3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin: 18px 12px 9px;
+    text-transform: uppercase;
+}
+
+nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 0;
+    border-radius: 7px;
+    padding: 13px 12px;
+    color: #bac9dc;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    margin: 3px 0;
+    font: inherit;
+}
+
+nav button:hover { background: #20344e; }
+
+nav button.active {
+    background: #25466f;
+    color: white;
+    box-shadow: inset 3px 0 #60a5fa;
+    font-weight: 600;
+}
+
+.nav-icon {
+    font-size: 16px;
+    width: 19px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #304056;
+    padding: 20px 8px 0;
+    line-height: 1.8;
+    font-size: 12px;
+}
+
+.sidebar-footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+main { min-width: 0; }
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 17px 30px;
+}
+
+header .breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.status {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.content {
+    max-width: 1650px;
+    margin: auto;
+    padding: 28px 30px 40px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 28px;
+    letter-spacing: -0.8px;
+    margin: 0 0 8px;
+}
+
+h2 {
+    font-size: 16px;
+    margin: 0 0 16px;
+    letter-spacing: -0.2px;
+}
+
+p {
+    color: var(--muted);
+    margin: 6px 0;
+    line-height: 1.65;
+}
+
+.snapshot {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 7px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.kpi, .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    box-shadow: 0 2px 5px #0f172a05;
+}
+
+.kpi { padding: 21px; }
+
+.kpi-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: clamp(23px, 2vw, 32px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-detail {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.good { color: var(--green); }
+.warning { color: #b45309; }
+.danger { color: var(--red); }
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    padding: 22px;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.grid .panel { margin-bottom: 0; }
+
+.chart { width: 100%; height: 310px; }
+
+.note {
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+    padding: 12px 15px;
+    background: #f8fafc;
+    border-left: 3px solid #94a3b8;
+    margin-top: 16px;
+}
+
+.insight {
+    padding: 18px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    line-height: 1.65;
+}
+
+.table-container {
+    overflow: auto;
+    max-height: 480px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    font-weight: 600;
+}
+
+td, th {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e9eef4;
+}
+
+tbody tr:hover { background: #f4f8ff; }
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+input, select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font: inherit;
+    min-width: 0;
+    background: white;
+}
+
+.action {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px 14px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.action.primary {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.error {
+    border: 1px solid #fecaca;
+    background: #fff1f2;
+    color: #991b1b;
+    padding: 20px;
+    border-radius: 9px;
+    line-height: 1.7;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+}
+
+@media (max-width: 1150px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+    .shell { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; }
+    nav { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .nav-label, .sidebar-footer { display: none; }
+    .content { padding: 20px 14px; }
+    header { padding: 15px; }
+    .page-heading { flex-direction: column; }
+    .brand { padding-bottom: 12px; }
+    .kpi { padding: 15px; }
+    .panel { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+<aside>
+    <div class="brand">
+        <div class="brand-mark">RI</div>
+        <div>
+            <strong>Retail Intelligence</strong>
+            <small>Decision support platform</small>
+        </div>
+    </div>
+
+    <div class="nav-label">Business intelligence</div>
+    <nav>
+        <button data-page="overview" class="active">
+            <span class="nav-icon">▦</span> Executive overview
+        </button>
+        <button data-page="customers">
+            <span class="nav-icon">◎</span> Customer intelligence
+        </button>
+        <button data-page="retention">
+            <span class="nav-icon">◇</span> Retention &amp; targeting
+        </button>
+        <button data-page="recommendations">
+            <span class="nav-icon">✧</span> Recommendations
+        </button>
+        <button data-page="forecast">
+            <span class="nav-icon">↗</span> Sales forecasting
+        </button>
+    </nav>
+
+    <div class="nav-label">Platform operations</div>
+    <nav>
+        <button data-page="monitoring">
+            <span class="nav-icon">◉</span> Model monitoring
+        </button>
+        <button data-page="engineering">
+            <span class="nav-icon">≡</span> Data &amp; performance
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div>UCI Online Retail II</div>
+        <div>Historical analytics · GBP</div>
+        <a href="/api/docs" target="_blank" rel="noopener">
+            REST API documentation ↗
+        </a>
+    </div>
+</aside>
+
+<main>
+    <header>
+        <div class="breadcrumb">
+            Analytics workspace /
+            <strong id="breadcrumb">Overview</strong>
+        </div>
+        <div id="status" class="status">Checking artifacts...</div>
+    </header>
+
+    <div class="content">
+        <div class="page-heading">
+            <div>
+                <h1 id="page-title"></h1>
+                <p id="page-description"></p>
+            </div>
+            <div class="snapshot">Historical period: 2009–2011</div>
+        </div>
+
+        <div id="workspace" aria-live="polite"></div>
+
+        <footer>
+            Built by Priyanshu Patra · Python · DuckDB ·
+            Scikit-learn · FastAPI
+            <br>
+            Historical research and portfolio demonstration.
+            No live business or campaign outcomes are represented.
+        </footer>
+    </div>
+</main>
+</div>
+
+<script>
+const workspace = document.getElementById("workspace");
+const number = value => Number(value).toLocaleString("en-GB", {
+    maximumFractionDigits: 2
+});
+
+const money = value => "£" + number(value);
+const percent = value => number(Number(value) * 100) + "%";
+const nice = value => String(value).replaceAll("_", " ");
+
+function compact(value) {
+    return Intl.NumberFormat("en-GB", {
+        notation: "compact",
+        maximumFractionDigits: 2
+    }).format(value);
+}
+
+
+function compactMoney(value) {
+    return typeof value === "number" && Number.isFinite(value)
+        ? "?" + compact(value)
+        : "?";
+}
+
+function element(tag, className = "", text = "") {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+}
+
+async function get(path) {
+    const response = await fetch(path);
+
+    if (!response.ok) {
+        let message = "Request failed: " + response.status;
+        try {
+            const body = await response.json();
+            if (typeof body.detail === "string") {
+                message = body.detail;
+            }
+        } catch (_) {}
+        throw new Error(message);
+    }
+
+    return response.json();
+}
+
+const report = name => get("/api/reports/" + name);
+
+const tableData = (name, offset = 0, limit = 1000, customer = "") =>
+    get("/api/tables/" + name + "?" + new URLSearchParams({
+        offset, limit, customer
+    }));
+
+function cards(root, items) {
+    const grid = element("div", "kpi-grid");
+
+    items.forEach(([label, value, detail, tone = ""]) => {
+        const card = element("div", "kpi");
+        card.append(
+            element("div", "kpi-label", label),
+            element("div", "kpi-value " + tone, value),
+            element("div", "kpi-detail", detail)
+        );
+        grid.append(card);
+    });
+
+    root.append(grid);
+}
+
+function panel(root, title) {
+    const node = element("section", "panel");
+    node.append(element("h2", "", title));
+    root.append(node);
+    return node;
+}
+
+function columns(root) {
+    const node = element("div", "grid");
+    root.append(node);
+    return node;
+}
+
+function note(root, content) {
+    root.append(element("div", "note", content));
+}
+
+function insight(root, content) {
+    root.append(element("div", "insight", content));
+}
+
+function plot(root, traces, options = {}) {
+    const chart = element("div", "chart");
+    root.append(chart);
+
+    const layout = {
+        paper_bgcolor: "#ffffff",
+        plot_bgcolor: "#ffffff",
+        font: {
+            family: "Segoe UI, Arial, sans-serif",
+            color: "#475569",
+            size: 12
+        },
+        margin: {t: 15, r: 20, b: 60, l: 65},
+        colorway: ["#2563eb", "#0f9f91", "#94a3b8", "#f59e0b"],
+        xaxis: {gridcolor: "#edf2f7", automargin: true},
+        yaxis: {gridcolor: "#edf2f7", automargin: true},
+        legend: {orientation: "h", y: -0.22},
+        ...options
+    };
+
+    Plotly.newPlot(chart, traces, layout, {
+        responsive: true,
+        displaylogo: false,
+        modeBarButtonsToRemove: ["lasso2d", "select2d"]
+    });
+}
+
+function bars(root, labels, values, color = "#2563eb") {
+    plot(root, [{
+        type: "bar",
+        x: labels,
+        y: values,
+        marker: {color},
+        hovertemplate: "%{x}<br>%{y:.4f}<extra></extra>"
+    }]);
+}
+
+function plainTable(root, headers, rows) {
+    const container = element("div", "table-container");
+    const table = element("table");
+    const head = element("thead");
+    const headerRow = element("tr");
+
+    headers.forEach(value =>
+        headerRow.append(element("th", "", value))
+    );
+
+    head.append(headerRow);
+    table.append(head);
+
+    const body = element("tbody");
+
+    rows.forEach(values => {
+        const row = element("tr");
+
+        values.forEach(value => {
+            const formatted = value === null || value === undefined
+                ? "—"
+                : typeof value === "number"
+                    ? number(value)
+                    : String(value);
+
+            row.append(element("td", "", formatted));
+        });
+
+        body.append(row);
+    });
+
+    table.append(body);
+    container.append(table);
+    root.append(container);
+}
+
+async function interactiveTable(root, name, preferredColumns) {
+    let offset = 0;
+    const pageSize = 15;
+    let current = null;
+
+    const toolbar = element("div", "toolbar");
+    const search = element("input");
+    search.placeholder = "Search customer ID";
+    search.setAttribute("aria-label", "Search customer ID");
+
+    const filter = element("button", "action primary", "Search");
+    const clear = element("button", "action", "Reset");
+    const save = element("button", "action", "Export page CSV");
+
+    toolbar.append(search, filter, clear, save);
+
+    const target = element("div");
+    const pagination = element("div", "pagination");
+    const previous = element("button", "action", "Previous");
+    const next = element("button", "action", "Next");
+    const label = element("span");
+
+    pagination.append(previous, label, next);
+    root.append(toolbar, target, pagination);
+
+    async function refresh() {
+        filter.disabled = true;
+        previous.disabled = true;
+        next.disabled = true;
+        save.disabled = true;
+
+        try {
+            current = await tableData(
+                name, offset, pageSize, search.value
+            );
+
+            const fields = preferredColumns.filter(
+                field => current.columns.includes(field)
+            );
+
+            target.replaceChildren();
+
+            plainTable(
+                target,
+                fields.map(nice),
+                current.rows.map(
+                    row => fields.map(field => row[field])
+                )
+            );
+
+            label.textContent =
+                number(current.total_rows ? offset + 1 : 0) +
+                "–" + number(offset + current.returned_rows) +
+                " of " + number(current.total_rows);
+
+            previous.disabled = offset === 0;
+            next.disabled =
+                offset + pageSize >= current.total_rows;
+            save.disabled = current.returned_rows === 0;
+
+        } catch (error) {
+            target.replaceChildren(
+                element("div", "error", error.message)
+            );
+        } finally {
+            filter.disabled = false;
+        }
+    }
+
+    function csvCell(value) {
+        let output = String(value ?? "");
+        if (/^[\s]*[=+\-@\t\r]/.test(output) &&
+            typeof value !== "number") {
+            output = "'" + output;
+        }
+        return '"' + output.replaceAll('"', '""') + '"';
+    }
+
+    save.onclick = () => {
+        if (!current) return;
+
+        const fields = preferredColumns.filter(
+            field => current.columns.includes(field)
+        );
+
+        const csv = [
+            fields.map(csvCell).join(","),
+            ...current.rows.map(row =>
+                fields.map(field => csvCell(row[field])).join(",")
+            )
+        ].join("\r\n");
+
+        const url = URL.createObjectURL(
+            new Blob([csv], {type: "text/csv;charset=utf-8"})
+        );
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = name + "-page.csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    filter.onclick = () => { offset = 0; refresh(); };
+    clear.onclick = () => {
+        search.value = "";
+        offset = 0;
+        refresh();
+    };
+
+    search.onkeydown = event => {
+        if (event.key === "Enter" && !filter.disabled) {
+            offset = 0;
+            refresh();
+        }
+    };
+
+    previous.onclick = () => {
+        offset = Math.max(0, offset - pageSize);
+        refresh();
+    };
+
+    next.onclick = () => {
+        offset += pageSize;
+        refresh();
+    };
+
+    await refresh();
+}
+
+async function overview(root) {
+    const [profile, customer, daily, benchmark] = await Promise.all([
+        report("profile"),
+        report("customers"),
+        tableData("daily-sales"),
+        report("analytics")
+    ]);
+
+    const b = profile.business_metrics;
+    const c = customer.business_intelligence;
+
+    cards(root, [
+        ["Gross classified sales", compactMoney(b.gross_sales),
+            "Before classified returns"],
+        ["Net classified sales", compactMoney(b.net_classified_sales),
+            "Purchase value less classified returns"],
+        ["Purchase invoices", number(b.purchase_invoices),
+            "Distinct purchase invoices"],
+        ["Return value rate", number(b.return_value_rate_pct) + "%",
+            "Returns relative to gross sales", "warning"]
+    ]);
+
+    insight(root,
+        "Customer concentration: the highest-spending 20% of modeled " +
+        "customers account for " +
+        number(c.top_20_pct_purchase_value_share) +
+        "% of modeled gross purchase value."
+    );
+
+    const trend = panel(root, "Monthly merchandise purchase value");
+
+    const monthly = {};
+    daily.rows.forEach(row => {
+        const month = row.date.slice(0, 7);
+        monthly[month] = (monthly[month] || 0) + row.daily_sales;
+    });
+
+    plot(trend, [{
+        type: "scatter",
+        mode: "lines",
+        x: Object.keys(monthly),
+        y: Object.values(monthly),
+        line: {color: "#2563eb", width: 3},
+        fill: "tozeroy",
+        fillcolor: "rgba(37,99,235,0.09)",
+        hovertemplate: "%{x}<br>£%{y:,.2f}<extra></extra>"
+    }], {
+        yaxis: {tickprefix: "£", gridcolor: "#edf2f7"},
+        xaxis: {type: "date", rangeslider: {visible: true}}
+    });
+
+    note(trend,
+        "This series applies the forecasting merchandise policy and " +
+        "excludes potentially incomplete boundary dates. Its totals " +
+        "are not directly comparable with classified-sales KPIs."
+    );
+
+    const grid = columns(root);
+
+    const composition = panel(grid, "Transaction classification");
+
+    plot(composition, [{
+        type: "pie",
+        hole: 0.68,
+        labels: ["Purchases", "Returns", "Other"],
+        values: [
+            profile.transactions.purchase_lines,
+            profile.transactions.return_lines,
+            profile.transactions.other_lines
+        ],
+        marker: {colors: ["#2563eb", "#f59e0b", "#94a3b8"]},
+        textinfo: "none"
+    }], {margin: {t: 5, b: 45, l: 10, r: 10}});
+
+    const speed = panel(grid, "Analytical query acceleration");
+
+    bars(
+        speed,
+        Object.keys(benchmark.workloads).map(nice),
+        Object.values(benchmark.workloads).map(row => row.speedup),
+        "#0f9f91"
+    );
+
+    note(root,
+        "Source totals retain duplicate candidates and are historical " +
+        "classified transaction values, not audited revenue."
+    );
+}
+
+async function customers(root) {
+    const data = await report("customers");
+    const b = data.business_intelligence;
+    const e = data.segmentation_evaluation;
+
+    cards(root, [
+        ["Modeled customers", number(b.total_customers),
+            "Eligible identified merchandise buyers"],
+        ["Repeat purchase rate", number(b.repeat_customer_rate_pct) + "%",
+            number(b.repeat_customers) + " repeat customers"],
+        ["Gross purchase value", compactMoney(b.gross_purchase_value),
+            "Customer modeling population"],
+        ["Cluster silhouette", number(e.kmeans_silhouette),
+            "Baseline: " + number(e.baseline_silhouette), "good"]
+    ]);
+
+    const grid = columns(root);
+    const segment = panel(grid, "Customer value concentration");
+
+    plot(segment, [
+        {
+            type: "bar",
+            name: "Customer share",
+            x: b.segments.map(s => s.segment),
+            y: b.segments.map(s => s.customer_share_pct)
+        },
+        {
+            type: "bar",
+            name: "Purchase value share",
+            x: b.segments.map(s => s.segment),
+            y: b.segments.map(s => s.purchase_value_share_pct)
+        }
+    ], {
+        barmode: "group",
+        yaxis: {ticksuffix: "%", gridcolor: "#edf2f7"}
+    });
+
+    const quality = panel(grid, "Segmentation model comparison");
+
+    bars(quality,
+        ["Rule-based RFM", ...Object.keys(e.candidate_cluster_scores)
+            .map(k => "K-means (" + k + ")")],
+        [e.baseline_silhouette,
+            ...Object.values(e.candidate_cluster_scores)]
+    );
+
+    const summary = panel(root, "Segment performance");
+
+    plainTable(summary,
+        ["Segment", "Customers", "Purchase value",
+         "Median recency (days)", "Median orders", "Median spend"],
+        b.segments.map(s => [
+            s.segment, s.customers, money(s.gross_purchase_value),
+            s.median_recency_days, s.median_order_frequency,
+            money(s.median_customer_spend)
+        ])
+    );
+
+    const records = panel(root, "Customer intelligence explorer");
+
+    await interactiveTable(records, "customers", [
+        "customer_id", "customer_segment", "recency_days",
+        "frequency", "monetary", "average_order_value",
+        "unique_products"
+    ]);
+
+    note(root,
+        "Silhouette evaluates cluster separation. It does not " +
+        "establish improved sales or campaign results."
+    );
+}
+
+async function retention(root) {
+    const data = await report("retention");
+    const monitoring = await report("monitoring");
+    const test = data.test_results;
+    const chosen = test[data.selected_model];
+    const latest = monitoring.prediction_distributions.latest;
+
+    cards(root, [
+        ["Historical customers scored", number(latest.customers),
+            "Latest available cohort"],
+        ["Flagged at risk", number(latest.predicted_at_risk),
+            "Using validation-selected threshold", "warning"],
+        ["Held-out ROC-AUC", number(chosen.roc_auc),
+            "Future-period evaluation"],
+        ["Targeting lift", number(chosen.top_20_pct_lift) + "×",
+            "Top 20% ranked customers", "good"]
+    ]);
+
+    const grid = columns(root);
+    const comparison = panel(grid, "Held-out model performance");
+
+    plot(comparison, [
+        {
+            type: "bar", name: "Average precision",
+            x: Object.keys(test).map(nice),
+            y: Object.values(test).map(x => x.average_precision)
+        },
+        {
+            type: "bar", name: "ROC-AUC",
+            x: Object.keys(test).map(nice),
+            y: Object.values(test).map(x => x.roc_auc)
+        }
+    ], {barmode: "group"});
+
+    const targeted = panel(grid, "Fixed targeting budget");
+
+    bars(targeted,
+        ["Recency baseline", "Selected model"],
+        [
+            test.recency_baseline.top_20_pct_captured_customers,
+            chosen.top_20_pct_captured_customers
+        ],
+        "#0f9f91"
+    );
+
+    insight(root,
+        "The selected model identifies " +
+        number(chosen.top_20_pct_captured_customers) +
+        " observed non-repurchasers within the top " +
+        number(chosen.top_20_pct_target_count) +
+        " ranked customers in the historical test period."
+    );
+
+    const records = panel(root, "Retention priority queue");
+
+    await interactiveTable(records, "retention", [
+        "customer_id", "risk_score", "predicted_churn",
+        "recency_days", "frequency", "monetary",
+        "spend_last_90_days"
+    ]);
+
+    note(root,
+        "Risk means no recorded repurchase within 90 days, not " +
+        "confirmed permanent customer churn. Targeting results are " +
+        "predictive rather than causal business impact."
+    );
+}
+
+async function recommendations(root) {
+    const data = await report("recommendations");
+    const results = data.test.results;
+    const selected = results[data.selected_method];
+
+    cards(root, [
+        ["Evaluated customers", number(data.test.evaluated_customers),
+            "Warm-start held-out cohort"],
+        ["Ranking improvement",
+            "+" + number(data.test_ndcg_improvement_pct) + "%",
+            "NDCG@10 vs. popularity", "good"],
+        ["Recall@10", percent(selected["recall@10"]),
+            "Novel future merchandise"],
+        ["Recommendation records",
+            number(data.latest_recommendations.recommendation_rows),
+            "Latest historical scoring"]
+    ]);
+
+    const grid = columns(root);
+    const comparison = panel(grid, "Recommendation quality");
+
+    plot(comparison, [
+        {
+            type: "bar", name: "NDCG@10",
+            x: Object.keys(results).map(nice),
+            y: Object.values(results).map(x => x["ndcg@10"])
+        },
+        {
+            type: "bar", name: "Recall@10",
+            x: Object.keys(results).map(nice),
+            y: Object.values(results).map(x => x["recall@10"])
+        }
+    ], {barmode: "group"});
+
+    const coverage = panel(grid, "Catalog coverage");
+
+    bars(coverage,
+        Object.keys(results).map(nice),
+        Object.values(results).map(x => x.catalog_coverage_pct),
+        "#0f9f91"
+    );
+
+    const records = panel(root, "Personalized product recommendations");
+
+    await interactiveTable(records, "recommendations", [
+        "customer_id", "rank", "product_id",
+        "description", "method", "as_of"
+    ]);
+
+    note(root,
+        "Previously purchased products are excluded. Offline ranking " +
+        "metrics do not establish conversion or revenue uplift. " +
+        number(data.test.cold_start_customers_excluded) +
+        " cold-start customers were excluded from warm-start evaluation."
+    );
+}
+
+async function forecast(root) {
+    const [data, backtest, latest] = await Promise.all([
+        report("forecast"),
+        tableData("forecast-backtest"),
+        tableData("latest-forecast")
+    ]);
+
+    const model = data.selected_model;
+    const result = data.test_results[model];
+
+    cards(root, [
+        ["Forecast horizon", data.forecast_horizon_days + " days",
+            "Rolling-origin evaluation"],
+        ["Held-out WAPE", number(result.wape_pct) + "%",
+            "Weighted absolute percentage error"],
+        ["Error reduction",
+            number(data.test_wape_reduction_vs_weekly_naive_pct) + "%",
+            "Relative to weekly seasonal naive", "good"],
+        ["Historical forecast",
+            compactMoney(data.latest_historical_forecast.forecast_total_gbp),
+            "Unobserved seven-day forecast"]
+    ]);
+
+    const trend = panel(root, "Rolling backtest — actual vs. predicted");
+
+    plot(trend, [
+        {
+            type: "scatter", mode: "lines", name: "Actual",
+            x: backtest.rows.map(x => x.date),
+            y: backtest.rows.map(x => x.actual),
+            line: {color: "#2563eb", width: 2}
+        },
+        {
+            type: "scatter", mode: "lines", name: nice(model),
+            x: backtest.rows.map(x => x.date),
+            y: backtest.rows.map(x => x[model]),
+            line: {color: "#0f9f91", dash: "dash"}
+        }
+    ], {yaxis: {tickprefix: "£", gridcolor: "#edf2f7"}});
+
+    const grid = columns(root);
+    const modelPanel = panel(grid, "Test forecast error — lower is better");
+
+    bars(modelPanel,
+        Object.keys(data.test_results).map(nice),
+        Object.values(data.test_results).map(x => x.wape_pct)
+    );
+
+    const upcoming = panel(grid, "Final historical seven-day forecast");
+
+    plot(upcoming, [{
+        type: "bar",
+        x: latest.rows.map(x => x.date.slice(0, 10)),
+        y: latest.rows.map(x => x.selected_forecast),
+        marker: {color: "#0f9f91"}
+    }], {yaxis: {tickprefix: "£", gridcolor: "#edf2f7"}});
+
+    note(root,
+        "The model was chosen using validation WAPE. Forecasts refer " +
+        "to the 2011 historical cutoff, not present-day demand."
+    );
+}
+
+async function monitoring(root) {
+    const data = await report("monitoring");
+    const drift = data.validation_to_latest_feature_drift;
+    const performance = data.performance_monitoring;
+    const score = data.risk_score_drift.validation_to_latest;
+
+    cards(root, [
+        ["Features monitored", number(drift.features_evaluated),
+            "Population Stability Index"],
+        ["Stable features", number(drift.status_counts.stable),
+            "PSI below 0.10", "good"],
+        ["High-drift features", number(drift.status_counts.high),
+            "PSI at or above 0.25", "danger"],
+        ["Risk score PSI", number(score.psi),
+            score.status + " score distribution"]
+    ]);
+
+    const grid = columns(root);
+    const featurePanel = panel(grid, "Feature drift monitoring");
+    const features = Object.entries(drift.features);
+
+    plot(featurePanel, [{
+        type: "bar",
+        orientation: "h",
+        y: features.map(([name]) => nice(name)),
+        x: features.map(([, value]) => value.psi),
+        marker: {
+            color: features.map(([, value]) =>
+                value.status === "high" ? "#dc2626" :
+                value.status === "moderate" ? "#f59e0b" :
+                "#0f9f91")
+        }
+    }], {
+        margin: {l: 145, r: 15, t: 10, b: 35},
+        yaxis: {autorange: "reversed"},
+        shapes: [{
+            type: "line", x0: 0.25, x1: 0.25,
+            y0: 0, y1: 1, yref: "paper",
+            line: {color: "#dc2626", dash: "dot"}
+        }]
+    });
+
+    const importance = panel(grid, "Permutation feature importance");
+    const top = data.feature_importance.slice(0, 8);
+
+    plot(importance, [{
+        type: "bar",
+        orientation: "h",
+        y: top.map(x => nice(x.feature)),
+        x: top.map(x => x.importance_mean),
+        marker: {color: "#2563eb"},
+        error_x: {
+            type: "data",
+            array: top.map(x => x.importance_std),
+            visible: true
+        }
+    }], {
+        margin: {l: 145, r: 25, t: 10, b: 35},
+        yaxis: {autorange: "reversed"}
+    });
+
+    const history = panel(root, "Historical model performance");
+
+    plainTable(history,
+        ["Metric", "Validation", "Held-out test"],
+        ["roc_auc", "average_precision", "f1_score",
+         "precision", "recall", "non_repurchase_rate"].map(key => [
+            nice(key), performance.validation[key],
+            performance.test[key]
+        ])
+    );
+
+    insight(root,
+        "Average precision changed by " +
+        number(performance.average_precision_change_pct) +
+        "% from validation to testing. The latest historical " +
+        "cohort has no future labels for performance measurement."
+    );
+
+    const simulation = panel(root, "Controlled drift detection");
+
+    bars(simulation,
+        ["Unchanged reference", "Simulated monetary shift"],
+        [
+            data.controlled_drift_simulation.reference_vs_reference_psi,
+            data.controlled_drift_simulation.shifted_psi
+        ],
+        ["#0f9f91", "#dc2626"]
+    );
+
+    note(root,
+        "PSI thresholds are heuristic alerts. Feature importance is " +
+        "diagnostic and not evidence of causal relationships."
+    );
+}
+
+async function engineering(root) {
+    const [profile, benchmark, quality] = await Promise.all([
+        report("profile"), report("analytics"), report("quality")
+    ]);
+
+    const workloads = Object.entries(benchmark.workloads);
+    const speedups = workloads.map(([, value]) => value.speedup);
+
+    cards(root, [
+        ["Transaction lines", number(profile.total_rows),
+            "Preserved in ingestion pipeline"],
+        ["Query speedup range",
+            number(Math.min(...speedups)) + "–" +
+            number(Math.max(...speedups)) + "×",
+            "Warmed DuckDB vs. Pandas", "good"],
+        ["Injected validation defects", number(quality.injected_defects),
+            "Controlled rule-level evaluation"],
+        ["Rule detection recall", percent(quality.micro_recall),
+            "Injected defects only", "good"]
+    ]);
+
+    const performance = panel(root, "Median analytical workload latency");
+
+    plot(performance, [
+        {
+            type: "bar", name: "Pandas",
+            x: workloads.map(([name]) => nice(name)),
+            y: workloads.map(([, value]) => value.pandas_median_ms),
+            marker: {color: "#94a3b8"}
+        },
+        {
+            type: "bar", name: "DuckDB",
+            x: workloads.map(([name]) => nice(name)),
+            y: workloads.map(([, value]) => value.duckdb_median_ms),
+            marker: {color: "#2563eb"}
+        }
+    ], {
+        barmode: "group",
+        yaxis: {title: "Milliseconds", gridcolor: "#edf2f7"}
+    });
+
+    plainTable(performance,
+        ["Workload", "Pandas (ms)", "DuckDB (ms)",
+         "Speedup", "Latency reduced", "Verified"],
+        workloads.map(([name, value]) => [
+            nice(name), value.pandas_median_ms, value.duckdb_median_ms,
+            number(value.speedup) + "×",
+            number(value.latency_reduction_pct) + "%",
+            value.results_verified ? "Yes" : "No"
+        ])
+    );
+
+    const grid = columns(root);
+    const source = panel(grid, "Source vs. analytical storage");
+
+    bars(source,
+        ["Source XLSX", "Processed Parquet"],
+        [
+            profile.source.source_size_mib,
+            profile.performance.parquet_size_mib
+        ],
+        ["#94a3b8", "#2563eb"]
+    );
+
+    const rules = panel(grid, "Controlled quality evaluation");
+
+    bars(rules,
+        ["Precision", "Recall"],
+        [quality.micro_precision, quality.micro_recall],
+        "#0f9f91"
+    );
+
+    const defects = panel(root, "Historical source quality");
+
+    plainTable(defects,
+        ["Quality flag", "Affected records", "Percentage"],
+        Object.entries(profile.data_quality).map(([name, value]) => [
+            nice(name), value.count, number(value.percentage) + "%"
+        ])
+    );
+
+    note(root,
+        "Benchmark latency excludes loading and warehouse construction. " +
+        "Quality flags can overlap. Perfect controlled-rule detection " +
+        "does not imply perfect detection of unknown anomalies."
+    );
+}
+
+const pages = {
+    overview: [
+        "Executive overview",
+        "Business performance, customer value and operational insights.",
+        overview
+    ],
+    customers: [
+        "Customer intelligence",
+        "RFM segmentation and customer purchase behavior.",
+        customers
+    ],
+    retention: [
+        "Retention & targeting",
+        "Historical non-repurchase prediction and customer prioritization.",
+        retention
+    ],
+    recommendations: [
+        "Product recommendations",
+        "Personalized cross-selling and offline ranking evaluation.",
+        recommendations
+    ],
+    forecast: [
+        "Sales forecasting",
+        "Rolling-origin evaluation and historical purchase-value forecasts.",
+        forecast
+    ],
+    monitoring: [
+        "Model monitoring",
+        "Feature drift, predictive performance and model explainability.",
+        monitoring
+    ],
+    engineering: [
+        "Data & performance",
+        "Data quality controls, storage and analytical workload benchmarks.",
+        engineering
+    ]
+};
+
+let navigationVersion = 0;
+
+async function navigate(name) {
+    const version = ++navigationVersion;
+    const [title, description, render] = pages[name];
+
+    document.querySelectorAll("nav button").forEach(button =>
+        button.classList.toggle("active", button.dataset.page === name)
+    );
+
+    document.getElementById("page-title").textContent = title;
+    document.getElementById("breadcrumb").textContent = title;
+    document.getElementById("page-description").textContent = description;
+
+    workspace.querySelectorAll(".chart").forEach(chart =>
+        Plotly.purge(chart)
+    );
+
+    const page = element("div");
+    workspace.replaceChildren(page);
+    const loading = element("p", "", "Loading historical analytics...");
+    page.append(loading);
+
+    try {
+        loading.remove();
+        await render(page);
+
+        if (version === navigationVersion) {
+            window.dispatchEvent(new Event("resize"));
+        }
+    } catch (error) {
+        if (version === navigationVersion) {
+            page.replaceChildren(
+                element("div", "error",
+                    "Unable to load analytics: " + error.message)
+            );
+        }
+    }
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+    button.onclick = () => navigate(button.dataset.page);
+});
+
+get("/api/readiness").then(data => {
+    const status = document.getElementById("status");
+
+    status.textContent = data.ready
+        ? "● Historical artifacts available"
+        : "● Missing analytics artifacts";
+
+    if (!data.ready) {
+        status.style.background = "#fff7ed";
+        status.style.color = "#b45309";
+    }
+}).catch(() => {
+    document.getElementById("status").textContent = "API unavailable";
+});
+
+navigate("overview");
+</script>
+</body>
+</html>
