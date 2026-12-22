@@ -235,7 +235,7 @@ def load_workbook(path: str | Path) -> pd.DataFrame:
         for sheet in workbook.sheet_names:
             print(f"Reading worksheet: {sheet}")
 
-            raw = workbook.parse(sheet)
+            raw = pd.read_excel(workbook, sheet_name=sheet)
 
             standardized = standardize_transactions(
                 raw,

@@ -234,14 +234,14 @@ def benchmark(
             for index in range(repeats):
                 if index % 2 == 0:
                     _, p_time = timed_call(
-                        lambda: pandas_query(
+                        lambda name=name: pandas_query(
                             data,
                             name,
                         )
                     )
 
                     _, d_time = timed_call(
-                        lambda: duckdb_query(
+                        lambda name=name: duckdb_query(
                             connection,
                             name,
                         )
@@ -249,14 +249,14 @@ def benchmark(
 
                 else:
                     _, d_time = timed_call(
-                        lambda: duckdb_query(
+                        lambda name=name: duckdb_query(
                             connection,
                             name,
                         )
                     )
 
                     _, p_time = timed_call(
-                        lambda: pandas_query(
+                        lambda name=name: pandas_query(
                             data,
                             name,
                         )
