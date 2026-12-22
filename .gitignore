@@ -63,3 +63,9 @@ htmlcov/
 
 # Docker
 *.pid
+# V2 local artifacts
+.venv/
+.ruff_cache/
+reports/*.json
+*.duckdb
+*.duckdb.wal
