@@ -391,7 +391,7 @@ def evaluate_period(
 
         relevant = (
             set(products)
-            - purchased_before[customer]
+            - set(purchased_before[customer])
         )
 
         if not relevant:
