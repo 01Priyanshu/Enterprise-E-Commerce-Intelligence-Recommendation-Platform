@@ -134,7 +134,7 @@ def build_features(
         ].mean(axis=1)
     )
 
-    weekday = dates.dayofweek.to_numpy()
+    weekday = dates.day_of_week.to_numpy()
 
     features["weekday_sin"] = (
         np.sin(
@@ -149,7 +149,7 @@ def build_features(
     )
 
     day_of_year = (
-        dates.dayofyear.to_numpy()
+        dates.day_of_year.to_numpy()
     )
 
     features["annual_sin"] = (

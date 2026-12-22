@@ -22,7 +22,7 @@ def daily_series():
 
     values = (
         1000.0
-        + dates.dayofweek.to_numpy() * 100
+        + dates.day_of_week.to_numpy() * 100
     )
 
     return pd.Series(
