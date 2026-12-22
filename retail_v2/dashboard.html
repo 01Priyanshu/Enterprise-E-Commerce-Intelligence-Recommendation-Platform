@@ -482,6 +482,13 @@ function compact(value) {
     }).format(value);
 }
 
+
+function compactMoney(value) {
+    return typeof value === "number" && Number.isFinite(value)
+        ? "?" + compact(value)
+        : "?";
+}
+
 function element(tag, className = "", text = "") {
     const node = document.createElement(tag);
     node.className = className;
@@ -765,9 +772,9 @@ async function overview(root) {
     const c = customer.business_intelligence;
 
     cards(root, [
-        ["Gross classified sales", money(compact(b.gross_sales)),
+        ["Gross classified sales", compactMoney(b.gross_sales),
             "Before classified returns"],
-        ["Net classified sales", money(compact(b.net_classified_sales)),
+        ["Net classified sales", compactMoney(b.net_classified_sales),
             "Purchase value less classified returns"],
         ["Purchase invoices", number(b.purchase_invoices),
             "Distinct purchase invoices"],
@@ -852,7 +859,7 @@ async function customers(root) {
             "Eligible identified merchandise buyers"],
         ["Repeat purchase rate", number(b.repeat_customer_rate_pct) + "%",
             number(b.repeat_customers) + " repeat customers"],
-        ["Gross purchase value", money(compact(b.gross_purchase_value)),
+        ["Gross purchase value", compactMoney(b.gross_purchase_value),
             "Customer modeling population"],
         ["Cluster silhouette", number(e.kmeans_silhouette),
             "Baseline: " + number(e.baseline_silhouette), "good"]
@@ -1058,7 +1065,7 @@ async function forecast(root) {
             number(data.test_wape_reduction_vs_weekly_naive_pct) + "%",
             "Relative to weekly seasonal naive", "good"],
         ["Historical forecast",
-            money(compact(data.latest_historical_forecast.forecast_total_gbp)),
+            compactMoney(data.latest_historical_forecast.forecast_total_gbp),
             "Unobserved seven-day forecast"]
     ]);
 
