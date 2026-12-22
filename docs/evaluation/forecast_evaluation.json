@@ -1,0 +1,122 @@
+{
+  "target": "Daily gross recorded merchandise purchase value in GBP",
+  "history_days": 737,
+  "history_start": "2009-12-02T00:00:00",
+  "history_end": "2011-12-08T00:00:00",
+  "zero_recorded_sales_days": 135,
+  "forecast_horizon_days": 7,
+  "selected_model": "weekday_average",
+  "selection_metric": "Validation WAPE",
+  "validation_origins": [
+    "2011-06-06T00:00:00",
+    "2011-06-13T00:00:00",
+    "2011-06-20T00:00:00",
+    "2011-06-27T00:00:00",
+    "2011-07-04T00:00:00",
+    "2011-07-11T00:00:00",
+    "2011-07-18T00:00:00",
+    "2011-07-25T00:00:00"
+  ],
+  "test_origins": [
+    "2011-09-05T00:00:00",
+    "2011-09-12T00:00:00",
+    "2011-09-19T00:00:00",
+    "2011-09-26T00:00:00",
+    "2011-10-03T00:00:00",
+    "2011-10-10T00:00:00",
+    "2011-10-17T00:00:00",
+    "2011-10-24T00:00:00",
+    "2011-10-31T00:00:00",
+    "2011-11-07T00:00:00",
+    "2011-11-14T00:00:00",
+    "2011-11-21T00:00:00"
+  ],
+  "validation_results": {
+    "weekly_naive": {
+      "observations": 56,
+      "mae_gbp": 10429.612,
+      "rmse_gbp": 14525.6202,
+      "wape_pct": 43.8327,
+      "forecast_bias_pct": -4.7767
+    },
+    "weekday_average": {
+      "observations": 56,
+      "mae_gbp": 7586.0096,
+      "rmse_gbp": 10583.434,
+      "wape_pct": 31.8819,
+      "forecast_bias_pct": -2.8032
+    },
+    "annual_naive": {
+      "observations": 56,
+      "mae_gbp": 8565.4798,
+      "rmse_gbp": 12337.5402,
+      "wape_pct": 35.9983,
+      "forecast_bias_pct": -5.9447
+    },
+    "ridge_regression": {
+      "observations": 56,
+      "mae_gbp": 8010.7969,
+      "rmse_gbp": 10610.7911,
+      "wape_pct": 33.6671,
+      "forecast_bias_pct": 1.3054
+    },
+    "gradient_boosting": {
+      "observations": 56,
+      "mae_gbp": 8791.2313,
+      "rmse_gbp": 11980.8663,
+      "wape_pct": 36.9471,
+      "forecast_bias_pct": 9.3186
+    }
+  },
+  "test_results": {
+    "weekly_naive": {
+      "observations": 84,
+      "mae_gbp": 13760.265,
+      "rmse_gbp": 19912.6812,
+      "wape_pct": 34.9043,
+      "forecast_bias_pct": -4.7059
+    },
+    "weekday_average": {
+      "observations": 84,
+      "mae_gbp": 12292.5439,
+      "rmse_gbp": 17583.2226,
+      "wape_pct": 31.1813,
+      "forecast_bias_pct": -13.2318
+    },
+    "annual_naive": {
+      "observations": 84,
+      "mae_gbp": 11805.5044,
+      "rmse_gbp": 17643.3495,
+      "wape_pct": 29.9458,
+      "forecast_bias_pct": -4.8709
+    },
+    "ridge_regression": {
+      "observations": 84,
+      "mae_gbp": 11824.3135,
+      "rmse_gbp": 16054.1723,
+      "wape_pct": 29.9935,
+      "forecast_bias_pct": -8.8806
+    },
+    "gradient_boosting": {
+      "observations": 84,
+      "mae_gbp": 12166.444,
+      "rmse_gbp": 17508.4219,
+      "wape_pct": 30.8614,
+      "forecast_bias_pct": -8.2928
+    }
+  },
+  "test_wape_reduction_vs_weekly_naive_pct": 10.6663,
+  "latest_historical_forecast": {
+    "origin": "2011-12-09T00:00:00",
+    "forecast_total_gbp": 339014.09,
+    "method": "weekday_average"
+  },
+  "notes": [
+    "Seven-day forecasts use lag features available before each origin.",
+    "Models are refitted using history before each forecast.",
+    "Validation selects the model before test evaluation.",
+    "Boundary dates excluded because they may be incomplete.",
+    "Days without recorded purchases treated as zero recorded sales.",
+    "Gross sales are not net revenue or unmet demand."
+  ]
+}

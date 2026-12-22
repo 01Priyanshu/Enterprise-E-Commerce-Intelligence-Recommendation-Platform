@@ -1,0 +1,68 @@
+{
+  "data_policy": {
+    "as_of_exclusive": "2011-12-10T00:00:00",
+    "input_rows": 1067371,
+    "rows_before_cutoff": 1067371,
+    "eligible_purchase_rows": 805549,
+    "duplicate_candidates_excluded": 26124,
+    "nonstandard_product_codes_excluded": 2848,
+    "selected_rows": 776577,
+    "selected_customers": 5852,
+    "selected_products": 4619,
+    "notes": [
+      "Exact duplicate candidates excluded for modeling.",
+      "Merchandise eligibility uses a conservative code heuristic.",
+      "Only transactions strictly before the cutoff are included.",
+      "Gross purchase value is not customer profit or net revenue."
+    ]
+  },
+  "segmentation_evaluation": {
+    "customers_evaluated": 5852,
+    "silhouette_sample_size": 2000,
+    "baseline_silhouette": 0.325637,
+    "candidate_cluster_scores": {
+      "2": 0.439885,
+      "3": 0.349001,
+      "4": 0.366413,
+      "5": 0.34636,
+      "6": 0.33135
+    },
+    "selected_clusters": 2,
+    "kmeans_silhouette": 0.439885,
+    "silhouette_difference": 0.114248,
+    "seed": 42,
+    "methodology": "Both models evaluated on identical sampled log-transformed standardized RFM features. K-Means configuration selected by silhouette score."
+  },
+  "business_intelligence": {
+    "currency": "GBP",
+    "total_customers": 5852,
+    "gross_purchase_value": 17068567.97,
+    "repeat_customers": 4234,
+    "repeat_customer_rate_pct": 72.35,
+    "top_20_pct_customer_count": 1171,
+    "top_20_pct_purchase_value": 13171427.22,
+    "top_20_pct_purchase_value_share": 77.17,
+    "segments": [
+      {
+        "segment": "Value tier 1",
+        "customers": 2335,
+        "customer_share_pct": 39.9,
+        "gross_purchase_value": 14970361.78,
+        "purchase_value_share_pct": 87.71,
+        "median_recency_days": 24.0,
+        "median_order_frequency": 8.0,
+        "median_customer_spend": 2803.57
+      },
+      {
+        "segment": "Value tier 2",
+        "customers": 3517,
+        "customer_share_pct": 60.1,
+        "gross_purchase_value": 2098206.19,
+        "purchase_value_share_pct": 12.29,
+        "median_recency_days": 289.0,
+        "median_order_frequency": 2.0,
+        "median_customer_spend": 408.63
+      }
+    ]
+  }
+}

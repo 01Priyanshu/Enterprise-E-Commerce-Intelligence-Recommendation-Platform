@@ -1,0 +1,372 @@
+{
+  "model": "gradient_boosting",
+  "reference_period": "2011-06-01",
+  "test_period": "2011-09-01",
+  "decision_threshold": 0.38006723661860614,
+  "feature_importance": [
+    {
+      "feature": "active_purchase_months",
+      "importance_mean": 0.1101,
+      "importance_std": 0.009605
+    },
+    {
+      "feature": "tenure_days",
+      "importance_mean": 0.040428,
+      "importance_std": 0.006443
+    },
+    {
+      "feature": "recency_days",
+      "importance_mean": 0.013117,
+      "importance_std": 0.001832
+    },
+    {
+      "feature": "frequency",
+      "importance_mean": 0.010157,
+      "importance_std": 0.004061
+    },
+    {
+      "feature": "unique_products",
+      "importance_mean": 0.009428,
+      "importance_std": 0.002531
+    },
+    {
+      "feature": "spend_last_90_days",
+      "importance_mean": 0.003325,
+      "importance_std": 0.001012
+    },
+    {
+      "feature": "monetary",
+      "importance_mean": 0.003313,
+      "importance_std": 0.006068
+    },
+    {
+      "feature": "spend_last_30_days",
+      "importance_mean": 0.001636,
+      "importance_std": 0.001921
+    },
+    {
+      "feature": "orders_last_90_days",
+      "importance_mean": 0.001237,
+      "importance_std": 0.000362
+    },
+    {
+      "feature": "items_purchased",
+      "importance_mean": 0.000728,
+      "importance_std": 0.002878
+    },
+    {
+      "feature": "orders_last_30_days",
+      "importance_mean": 0.000296,
+      "importance_std": 0.001129
+    },
+    {
+      "feature": "average_order_value",
+      "importance_mean": -0.001327,
+      "importance_std": 0.001854
+    }
+  ],
+  "validation_to_test_feature_drift": {
+    "reference_customers": 2658,
+    "current_customers": 2768,
+    "features_evaluated": 12,
+    "status_counts": {
+      "stable": 11,
+      "moderate": 0,
+      "high": 1
+    },
+    "features": {
+      "tenure_days": {
+        "psi": 0.565214,
+        "status": "high",
+        "reference_median": 398.5,
+        "current_median": 463.0,
+        "reference_mean": 341.2656,
+        "current_mean": 397.8851
+      },
+      "recency_days": {
+        "psi": 0.026315,
+        "status": "stable",
+        "reference_median": 49.0,
+        "current_median": 56.0,
+        "reference_mean": 61.4409,
+        "current_mean": 66.6665
+      },
+      "orders_last_30_days": {
+        "psi": 0.025239,
+        "status": "stable",
+        "reference_median": 0.0,
+        "current_median": 0.0,
+        "reference_mean": 0.5741,
+        "current_mean": 0.444
+      },
+      "spend_last_30_days": {
+        "psi": 0.019639,
+        "status": "stable",
+        "reference_median": 0.0,
+        "current_median": 0.0,
+        "reference_mean": 245.4584,
+        "current_mean": 222.5774
+      },
+      "spend_last_90_days": {
+        "psi": 0.013002,
+        "status": "stable",
+        "reference_median": 279.595,
+        "current_median": 238.925,
+        "reference_mean": 623.0771,
+        "current_mean": 663.6758
+      },
+      "orders_last_90_days": {
+        "psi": 0.010727,
+        "status": "stable",
+        "reference_median": 1.0,
+        "current_median": 1.0,
+        "reference_mean": 1.4669,
+        "current_mean": 1.4086
+      },
+      "active_purchase_months": {
+        "psi": 0.009976,
+        "status": "stable",
+        "reference_median": 4.0,
+        "current_median": 4.0,
+        "reference_mean": 5.064,
+        "current_mean": 5.5975
+      },
+      "items_purchased": {
+        "psi": 0.008725,
+        "status": "stable",
+        "reference_median": 747.0,
+        "current_median": 829.5,
+        "reference_mean": 2194.1964,
+        "current_mean": 2432.9512
+      },
+      "frequency": {
+        "psi": 0.008117,
+        "status": "stable",
+        "reference_median": 5.0,
+        "current_median": 5.0,
+        "reference_mean": 7.6384,
+        "current_mean": 8.3916
+      },
+      "monetary": {
+        "psi": 0.005665,
+        "status": "stable",
+        "reference_median": 1363.305,
+        "current_median": 1451.975,
+        "reference_mean": 3653.0818,
+        "current_mean": 4046.146
+      },
+      "unique_products": {
+        "psi": 0.004538,
+        "status": "stable",
+        "reference_median": 61.0,
+        "current_median": 64.0,
+        "reference_mean": 96.4594,
+        "current_mean": 102.2236
+      },
+      "average_order_value": {
+        "psi": 0.001807,
+        "status": "stable",
+        "reference_median": 300.035,
+        "current_median": 301.2333,
+        "reference_mean": 393.8009,
+        "current_mean": 391.5531
+      }
+    }
+  },
+  "validation_to_latest_feature_drift": {
+    "reference_customers": 2658,
+    "current_customers": 3471,
+    "features_evaluated": 12,
+    "status_counts": {
+      "stable": 11,
+      "moderate": 0,
+      "high": 1
+    },
+    "features": {
+      "tenure_days": {
+        "psi": 0.932519,
+        "status": "high",
+        "reference_median": 398.5,
+        "current_median": 486.0,
+        "reference_mean": 341.2656,
+        "current_mean": 435.3863
+      },
+      "recency_days": {
+        "psi": 0.098477,
+        "status": "stable",
+        "reference_median": 49.0,
+        "current_median": 33.0,
+        "reference_mean": 61.4409,
+        "current_mean": 49.3564
+      },
+      "spend_last_90_days": {
+        "psi": 0.077599,
+        "status": "stable",
+        "reference_median": 279.595,
+        "current_median": 371.54,
+        "reference_mean": 623.0771,
+        "current_mean": 973.1325
+      },
+      "orders_last_90_days": {
+        "psi": 0.076271,
+        "status": "stable",
+        "reference_median": 1.0,
+        "current_median": 1.0,
+        "reference_mean": 1.4669,
+        "current_mean": 1.8943
+      },
+      "orders_last_30_days": {
+        "psi": 0.033275,
+        "status": "stable",
+        "reference_median": 0.0,
+        "current_median": 0.0,
+        "reference_mean": 0.5741,
+        "current_mean": 0.7689
+      },
+      "active_purchase_months": {
+        "psi": 0.020663,
+        "status": "stable",
+        "reference_median": 4.0,
+        "current_median": 4.0,
+        "reference_mean": 5.064,
+        "current_mean": 5.8951
+      },
+      "items_purchased": {
+        "psi": 0.020193,
+        "status": "stable",
+        "reference_median": 747.0,
+        "current_median": 868.0,
+        "reference_mean": 2194.1964,
+        "current_mean": 2554.3555
+      },
+      "spend_last_30_days": {
+        "psi": 0.018044,
+        "status": "stable",
+        "reference_median": 0.0,
+        "current_median": 0.0,
+        "reference_mean": 245.4584,
+        "current_mean": 373.7375
+      },
+      "unique_products": {
+        "psi": 0.017592,
+        "status": "stable",
+        "reference_median": 61.0,
+        "current_median": 70.0,
+        "reference_mean": 96.4594,
+        "current_mean": 111.2895
+      },
+      "frequency": {
+        "psi": 0.014665,
+        "status": "stable",
+        "reference_median": 5.0,
+        "current_median": 5.0,
+        "reference_mean": 7.6384,
+        "current_mean": 8.7589
+      },
+      "monetary": {
+        "psi": 0.010495,
+        "status": "stable",
+        "reference_median": 1363.305,
+        "current_median": 1455.87,
+        "reference_mean": 3653.0818,
+        "current_mean": 4256.0844
+      },
+      "average_order_value": {
+        "psi": 0.008853,
+        "status": "stable",
+        "reference_median": 300.035,
+        "current_median": 304.0267,
+        "reference_mean": 393.8009,
+        "current_mean": 408.218
+      }
+    }
+  },
+  "risk_score_drift": {
+    "validation_to_test": {
+      "psi": 0.003878,
+      "status": "stable"
+    },
+    "validation_to_latest": {
+      "psi": 0.019027,
+      "status": "stable"
+    }
+  },
+  "prediction_distributions": {
+    "validation": {
+      "customers": 2658,
+      "mean_risk_score": 0.485291,
+      "median_risk_score": 0.540521,
+      "p90_risk_score": 0.762939,
+      "predicted_at_risk": 1775,
+      "predicted_at_risk_pct": 66.7795
+    },
+    "test": {
+      "customers": 2768,
+      "mean_risk_score": 0.480514,
+      "median_risk_score": 0.531204,
+      "p90_risk_score": 0.768596,
+      "predicted_at_risk": 1818,
+      "predicted_at_risk_pct": 65.6792
+    },
+    "latest": {
+      "customers": 3471,
+      "mean_risk_score": 0.457305,
+      "median_risk_score": 0.494989,
+      "p90_risk_score": 0.761919,
+      "predicted_at_risk": 2135,
+      "predicted_at_risk_pct": 61.5097
+    }
+  },
+  "performance_monitoring": {
+    "validation": {
+      "customers": 2658,
+      "non_repurchase_rate": 0.500376,
+      "threshold": 0.380067,
+      "accuracy": 0.697893,
+      "precision": 0.648451,
+      "recall": 0.865414,
+      "f1_score": 0.741385,
+      "roc_auc": 0.775014,
+      "average_precision": 0.747249,
+      "top_20_pct_target_count": 532,
+      "top_20_pct_precision": 0.81015,
+      "top_20_pct_lift": 1.619082,
+      "top_20_pct_captured_customers": 431,
+      "top_20_pct_recall": 0.32406
+    },
+    "test": {
+      "customers": 2768,
+      "non_repurchase_rate": 0.393064,
+      "threshold": 0.380067,
+      "accuracy": 0.645954,
+      "precision": 0.529703,
+      "recall": 0.88511,
+      "f1_score": 0.662767,
+      "roc_auc": 0.764801,
+      "average_precision": 0.641397,
+      "top_20_pct_target_count": 554,
+      "top_20_pct_precision": 0.6787,
+      "top_20_pct_lift": 1.726694,
+      "top_20_pct_captured_customers": 376,
+      "top_20_pct_recall": 0.345588
+    },
+    "average_precision_change_pct": -14.1656,
+    "latest_labels_available": false
+  },
+  "controlled_drift_simulation": {
+    "feature": "monetary",
+    "simulation": "Multiply historical monetary values by three",
+    "reference_vs_reference_psi": 0.0,
+    "shifted_psi": 0.686636,
+    "status": "high"
+  },
+  "notes": [
+    "Model remains unchanged during monitoring.",
+    "PSI thresholds are heuristic alerts, not statistical significance tests.",
+    "Permutation importance measures predictive dependence, not causal effects.",
+    "Correlated features can share importance.",
+    "Average precision is sensitive to target prevalence.",
+    "The latest historical snapshot has no observed future labels.",
+    "Post-hoc test analysis is diagnostic and not used for model selection."
+  ]
+}

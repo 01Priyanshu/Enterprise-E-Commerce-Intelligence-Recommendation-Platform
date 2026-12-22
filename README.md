@@ -1,489 +1,503 @@
-# 🚀 Enterprise E-Commerce Intelligence & Recommendation Platform
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-green.svg)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.28-red.svg)](https://streamlit.io/)
-[![MLflow](https://img.shields.io/badge/MLflow-2.8-orange.svg)](https://mlflow.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+# Retail Intelligence & Recommendation Platform
 
-> A production-ready, end-to-end machine learning platform for e-commerce analytics, customer intelligence, and personalized recommendations.
+An end-to-end retail analytics and machine learning platform
+transforming historical transaction data into customer intelligence,
+retention risk predictions, personalized recommendations,
+sales forecasts, and executive decision-support dashboards.
 
-**Developer:** Priyanshu Patra  
-**Development Period:** Winter Break 2025  
-**Status:** ✅ Production Ready
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![DuckDB](https://img.shields.io/badge/DuckDB-Analytics-FFD700)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
+![Tests](https://img.shields.io/badge/Tests-109_passed-brightgreen)
+![Version](https://img.shields.io/badge/Version-2.0.0-blue)
+[![CI](https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform/actions/workflows/ci.yml)
 
----
+## Executive Dashboard
 
-## 📋 Table of Contents
+![Executive Dashboard](docs/executive-dashboard.png)
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Architecture](#architecture)
-- [Machine Learning Models](#machine-learning-models)
-- [Tech Stack](#tech-stack)
-- [Installation](#installation)
-- [Usage](#usage)
-- [API Documentation](#api-documentation)
-- [Dashboards](#dashboards)
-- [Project Structure](#project-structure)
-- [Performance Metrics](#performance-metrics)
-- [Future Enhancements](#future-enhancements)
-- [License](#license)
+## Business Problem
 
----
+Retail organizations need to consolidate large transaction datasets,
+identify high-value customers, prioritize retention efforts, improve
+product discovery, and forecast sales while maintaining reliable data
+quality and reproducible analytical workflows.
 
-## 🎯 Overview
+This project addresses these requirements through an integrated
+data engineering, business intelligence, and machine learning
+platform evaluated using real historical retail transactions.
 
-This platform provides comprehensive e-commerce intelligence through advanced machine learning, real-time analytics, and interactive visualizations. Built with enterprise-grade architecture, it processes customer data, generates insights, and serves predictions through RESTful APIs and intuitive dashboards.
+## Key Results
 
-### **Business Impact**
+| Capability | Measured result |
+|---|---|
+| Transaction processing | 1,067,371 real transaction lines |
+| Analytical warehouse | Approximately 953,640 rows/sec during Parquet-to-DuckDB construction |
+| Query acceleration | 17.2–40.2x faster than Pandas across five analytical workloads |
+| Query latency reduction | 94.2–97.5% |
+| Storage footprint | 69.9% smaller processed Parquet file compared with source XLSX |
+| Customer intelligence | 5,852 modeled customers |
+| Customer purchase value | £17.07M historical modeled gross purchase value |
+| Customer segmentation | 35.1% relative improvement in silhouette score over rule-based RFM |
+| Retention prediction | 18.1% relative improvement in average precision over recency baseline |
+| Retention targeting | 1.73x lift over the held-out cohort's non-repurchase rate |
+| Product recommendation | 61.3% relative improvement in NDCG@10 over popularity baseline |
+| Forecasting | 10.67% relative WAPE reduction against weekly seasonal naive |
+| Data quality evaluation | 5,000 controlled injected defects evaluated across five validation rules |
+| Automated testing | 109 automated tests passing on Windows and Linux |
+| Deployment | Non-root Docker runtime and automated GitHub Actions validation |
 
-- 🎯 **Customer Segmentation**: Identify high-value customers for targeted marketing
-- 📈 **Purchase Prediction**: Forecast customer buying behavior with 100% accuracy
-- ⚠️ **Churn Prevention**: Detect at-risk customers and recommend retention strategies
-- 🎁 **Smart Recommendations**: Personalized product suggestions with 43.2% catalog coverage
-- 💰 **Price Optimization**: Data-driven pricing strategies with $0.63 MAE
+All benchmark results are from local experimental evaluations.
+These figures are not claims of production deployment, realized
+revenue growth, or causal business improvement.
 
----
+## Architecture
 
-## ✨ Key Features
+```mermaid
+flowchart TD
+    A[UCI Online Retail II] --> B[Ingestion and Validation]
+    B --> C[Processed Parquet]
+    C --> D[DuckDB Analytical Warehouse]
+    C --> E[Customer Feature Engineering]
 
-### **Machine Learning Pipeline**
-- 🤖 **5 Production Models**: Segmentation, Purchase Prediction, Churn Detection, Recommendations, Price Optimization
-- 📊 **Automated Feature Engineering**: 75+ engineered features from raw data
-- 🔄 **ETL Automation**: Scalable data processing pipelines
-- 📈 **Model Performance Tracking**: Comprehensive evaluation metrics
+    D --> F[SQL Analytics and Benchmarking]
 
-### **API & Services**
-- ⚡ **FastAPI REST API**: 15+ endpoints serving ML predictions
-- 🔐 **Authentication**: Secure API access with token-based auth
-- 📖 **Auto-generated Docs**: Interactive Swagger UI documentation
-- 🚀 **High Performance**: <100ms response time for predictions
+    E --> G[RFM Segmentation]
+    E --> H[Retention Prediction]
+    E --> I[Product Recommendation]
 
-### **Interactive Dashboards**
-- 📊 **Executive Dashboard**: Business KPIs and revenue analytics
-- 🤖 **ML Analytics**: Model performance and prediction insights
-- 🛍️ **Product Intelligence**: Inventory, pricing, and recommendations
+    C --> J[Sales Forecasting]
 
-### **Data & Infrastructure**
-- 💾 **25,000+ Records**: Synthetic e-commerce dataset
-- 🗄️ **Dual Database Support**: SQLite (dev) and PostgreSQL (prod)
-- 🐳 **Containerized**: Docker-ready deployment
-- 📝 **Comprehensive Logging**: Structured logging across all services
+    H --> K[Feature Importance and Drift Monitoring]
 
----
+    F --> L[Evaluation Reports]
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
 
-## 🏗️ Architecture
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    DATA SOURCES                              │
-│     (E-commerce Transactions, Customer Data, Products)       │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│              DATA INGESTION LAYER                            │
-│  • Data Collection Scripts                                   │
-│  • Data Validation & Quality Checks                          │
-│  • Automated ETL Pipelines                                   │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│              DATA STORAGE LAYER                              │
-│  • PostgreSQL (Production)                                   │
-│  • SQLite (Development)                                      │
-│  • Feature Store (Processed Features)                        │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│         FEATURE ENGINEERING LAYER                            │
-│  • RFM Analysis                                              │
-│  • Customer Behavior Features                                │
-│  • Product Performance Metrics                               │
-│  • Time-based Features                                       │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│           MACHINE LEARNING LAYER                             │
-│  ┌──────────────────────────────────────────────┐           │
-│  │ 1. Customer Segmentation (K-Means)           │           │
-│  │ 2. Purchase Prediction (XGBoost)             │           │
-│  │ 3. Churn Prediction (Random Forest)          │           │
-│  │ 4. Product Recommendations (Collab Filter)   │           │
-│  │ 5. Price Optimization (Ridge Regression)     │           │
-│  └──────────────────────────────────────────────┘           │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│              SERVING LAYER                                   │
-│  • FastAPI REST API                                          │
-│  • Model Registry (MLflow)                                   │
-│  • Response Caching                                          │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│         PRESENTATION LAYER                                   │
-│  • Executive Dashboard (Streamlit)                           │
-│  • ML Analytics Dashboard (Streamlit)                        │
-│  • Product Intelligence Dashboard (Streamlit)                │
-└──────────────────────────────────────────────────────────────┘
+    G --> M[Feature Parquet Artifacts]
+    H --> M
+    I --> M
+    J --> M
+
+    L --> N[FastAPI REST API]
+    M --> N
+
+    N --> O[Interactive Retail Intelligence Dashboard]
 ```
 
----
+## Dataset
 
-## 🤖 Machine Learning Models
+The project uses the UCI Online Retail II dataset, containing
+historical transactions from a UK-based non-store retailer.
 
-### 1. **Customer Segmentation**
-- **Algorithm**: K-Means Clustering
-- **Purpose**: Group customers into 4 segments (Low, Medium, High Value, VIP)
-- **Features**: RFM scores, purchase history, customer tenure
-- **Performance**: Silhouette Score: 0.332
+| Attribute | Value |
+|---|---|
+| Source records | 1,067,371 |
+| Source period | December 2009 – December 2011 |
+| Unique source customer IDs | 5,942 |
+| Unique source product identifiers | 5,304 |
+| Countries | 43 |
+| Currency | GBP |
 
-### 2. **Purchase Prediction**
-- **Algorithm**: XGBoost Classifier
-- **Purpose**: Predict likelihood of purchase in next 30 days
-- **Features**: Recency, frequency, monetary metrics
-- **Performance**: 100% Accuracy, ROC-AUC: 1.000
+Source:
 
-### 3. **Churn Prediction**
-- **Algorithm**: Random Forest Classifier
-- **Purpose**: Identify customers at risk of churning
-- **Features**: Days since last order, purchase patterns, engagement metrics
-- **Performance**: 100% Accuracy, ROC-AUC: 1.000
+[Daqing Chen (2012), Online Retail II, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
-### 4. **Product Recommendations**
-- **Algorithm**: Collaborative Filtering
-- **Purpose**: Personalized product suggestions
-- **Method**: Customer-customer similarity with cosine distance
-- **Coverage**: 43.2% of product catalog
+DOI: 10.24432/C5CG6D
 
-### 5. **Price Optimization**
-- **Algorithm**: Ridge Regression
-- **Purpose**: Recommend optimal pricing based on product attributes
-- **Features**: Cost, ratings, reviews, stock, category
-- **Performance**: R²: 1.000, RMSE: $0.72, MAE: $0.63
+Dataset license: CC BY 4.0.
 
----
+The source workbook is not included in this repository. Download
+it from the UCI repository to reproduce the analytical pipeline.
 
-## 🛠️ Tech Stack
+The historical data supports methodological evaluation rather than
+present-day predictions about retail customers or demand.
 
-### **Core Technologies**
-- **Language**: Python 3.9+
-- **ML/Data Science**: scikit-learn, XGBoost, LightGBM, Pandas, NumPy
-- **Web Framework**: FastAPI, Uvicorn
-- **Dashboards**: Streamlit
-- **Visualization**: Plotly, Matplotlib, Seaborn
+## Data Engineering
 
-### **Data & Storage**
-- **Databases**: PostgreSQL, SQLite
-- **ORM**: SQLAlchemy
-- **Data Processing**: Pandas, NumPy
+The ingestion pipeline:
 
-### **MLOps & Deployment**
-- **Experiment Tracking**: MLflow
-- **Containerization**: Docker, Docker Compose
-- **API Documentation**: Swagger/OpenAPI
-- **Testing**: Pytest
+- Normalizes transaction fields across both workbook sheets.
+- Preserves source lineage and transaction records.
+- Classifies purchases, returns, and other transactions.
+- Flags missing identifiers, invalid fields, and duplicate candidates.
+- Stores processed transactions in Parquet.
+- Builds an analytical DuckDB warehouse.
+- Applies separate eligibility policies for customer modeling.
 
-### **Development Tools**
-- **Version Control**: Git
-- **Code Quality**: Black, Flake8
-- **Environment**: Virtual Environment (venv)
+### Data Quality Evaluation
 
----
+A controlled evaluation used 50,000 clean sampled transaction
+records and 5,000 injected defects across five validation rules.
 
-## 📦 Installation
+The deterministic rules achieved 100% micro-precision and
+100% micro-recall on those controlled defects.
 
-### **Prerequisites**
-- Python 3.9 or higher
-- pip package manager
-- Git
+This result measures detection of known injected conditions,
+not general anomaly detection accuracy.
 
-### **Setup Instructions**
+### Analytical Performance
 
-1. **Clone the repository**
+Five workloads were executed using warmed Pandas and DuckDB
+engines, with 10 repetitions per workload.
+
+| Analytical workload | Pandas median | DuckDB median | Speedup |
+|---|---:|---:|---:|
+| Sales summary | 133.332 ms | 3.319 ms | 40.18x |
+| Country sales | 163.032 ms | 7.729 ms | 21.09x |
+| Product sales | 158.156 ms | 9.191 ms | 17.21x |
+| Customer sales | 155.765 ms | 8.463 ms | 18.41x |
+| Monthly sales | 683.287 ms | 20.317 ms | 33.63x |
+
+Query results were checked for equivalence across both engines.
+The timings exclude initial data loading and warehouse construction.
+
+## Customer Intelligence
+
+![Customer Intelligence](docs/customer-intelligence.png)
+
+Customer segmentation uses recency, frequency, monetary value,
+and additional historical purchase features.
+
+- 5,852 customers included in the modeling population.
+- 4,234 repeat customers, representing a 72.35% repeat purchase rate.
+- Approximately £17.07M in modeled gross purchase value.
+- The highest-spending 20% of modeled customers account for
+  77.17% of modeled gross purchase value.
+
+### Segmentation Evaluation
+
+| Method | Silhouette score |
+|---|---:|
+| Rule-based RFM segmentation | 0.3256 |
+| Selected K-means configuration | 0.4399 |
+
+Relative improvement: 35.1%.
+
+Silhouette evaluates internal cluster separation and does not
+establish improved commercial outcomes.
+
+## Customer Retention Prediction
+
+![Retention Dashboard](docs/retention-dashboard.png)
+
+The retention workflow predicts the probability of no recorded
+repurchase within 90 days among historically active customers.
+
+Models were evaluated using chronological feature and label windows,
+with model selection and threshold selection performed on validation
+data before held-out testing.
+
+### Held-Out Evaluation
+
+| Metric | Recency baseline | Selected gradient boosting |
+|---|---:|---:|
+| ROC-AUC | 0.6571 | 0.7648 |
+| Average precision | 0.5431 | 0.6414 |
+| F1 score | 0.5777 | 0.6628 |
+| Top-20% targeting precision | 61.19% | 67.87% |
+| Observed non-repurchasers captured | 339 | 376 |
+
+At the same targeting budget of 554 customers, the selected model
+captured 37 additional observed non-repurchasers compared with
+the recency baseline.
+
+The model measures historical non-repurchase risk, not permanent
+customer churn or realized campaign impact.
+
+## Product Recommendation
+
+The recommendation engine uses sparse customer-product interactions,
+item-based collaborative filtering, and popularity baselines.
+
+Previously purchased products are excluded for novel product
+recommendations. Evaluation uses chronological holdout periods.
+
+| Metric | Popularity baseline | Item-based cosine |
+|---|---:|---:|
+| Precision@10 | 0.0412 | 0.0615 |
+| Recall@10 | 0.0174 | 0.0332 |
+| NDCG@10 | 0.0439 | 0.0709 |
+| Hit rate@10 | 29.15% | 36.28% |
+| Catalog coverage | 1.75% | 17.51% |
+
+The selected item-based model achieved a 61.3% relative improvement
+in NDCG@10 and a 91.4% relative improvement in recall@10.
+
+Evaluation covered 2,158 eligible warm-start customers.
+Cold-start customers were excluded from this warm-start comparison.
+
+The latest historical scoring generated 34,710 ranked
+recommendation records for 3,471 customers.
+
+Offline ranking improvements do not establish conversion uplift.
+
+## Sales Forecasting
+
+The forecasting module evaluates seven-day forecasts using
+rolling-origin validation and historical lag features.
+
+| Method | Held-out WAPE |
+|---|---:|
+| Weekly seasonal naive | 34.90% |
+| Validation-selected weekday average | 31.18% |
+
+Relative error reduction: 10.67%.
+
+The selected model was chosen using validation WAPE.
+Held-out test results were not used for model selection.
+
+The forecast target is historical gross recorded merchandise
+purchase value, rather than net revenue or true unconstrained demand.
+
+## Model Explainability and Monitoring
+
+![Model Monitoring](docs/model-monitoring.png)
+
+The monitoring module implements:
+
+- Population Stability Index across 12 retention features.
+- Prediction score distribution monitoring.
+- Permutation feature importance.
+- Historical validation-to-test performance comparison.
+- Controlled distribution-shift detection.
+
+The latest historical feature comparison identified 11 stable
+features and one high-drift feature.
+
+The monitoring workflow also identified a 14.17% relative decline
+in average precision from validation to testing.
+
+PSI thresholds are heuristic indicators, and permutation
+importance is not evidence of causal relationships.
+
+## Interactive Analytics Workspace
+
+The FastAPI application provides seven dashboard sections:
+
+1. Executive overview
+2. Customer intelligence
+3. Retention and targeting
+4. Product recommendations
+5. Sales forecasting
+6. Model monitoring
+7. Data quality and engineering performance
+
+Features include interactive Plotly charts, customer ID search,
+paginated data exploration, CSV export, and REST API documentation.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Data ingestion | Python, Pandas, OpenPyXL |
+| Analytical storage | Parquet, PyArrow |
+| Database analytics | DuckDB, SQL |
+| Machine learning | Scikit-learn, NumPy, SciPy |
+| API | FastAPI, Uvicorn |
+| Visualization | Plotly, HTML, CSS, JavaScript |
+| Testing | Pytest, pytest-cov, Ruff |
+| Deployment | Docker, Docker Compose |
+| Continuous integration | GitHub Actions |
+
+## Local Setup
+
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/01Priyanshu/ecommerce-intelligence-platform.git
-cd ecommerce-intelligence-platform
+git clone https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform.git
+
+cd Enterprise-E-Commerce-Intelligence-Recommendation-Platform
 ```
 
-2. **Create virtual environment**
+### 2. Create a Python 3.12 virtual environment
+
 ```bash
-python -m venv venv
-
-# Windows
-.\venv\Scripts\activate
-
-# Linux/Mac
-source venv/bin/activate
+python -m venv .venv
 ```
 
-3. **Install dependencies**
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS or Linux:
+
 ```bash
-pip install -r requirements.txt
+source .venv/bin/activate
 ```
 
-4. **Generate sample data**
+### 3. Install V2 dependencies
+
 ```bash
-python scripts/generate_sample_data.py
+python -m pip install -r requirements-v2-dev.txt
 ```
 
-5. **Run data processing pipeline**
+### 4. Prepare the dataset
+
+Download the Online Retail II workbook from UCI and place it at:
+
+```text
+data/raw/online_retail_II.xlsx
+```
+
+### 5. Execute the analytical pipeline
+
 ```bash
-python run_pipeline.py
+python -m retail_v2.pipeline --dry-run
+
+python -m retail_v2.pipeline
 ```
 
-6. **Train ML models**
+The pipeline generates the processed transactions, analytical
+warehouse, feature tables, models, and evaluation reports.
+
+### 6. Launch the dashboard
+
 ```bash
-python src/models/segmentation/customer_segmentation.py
-python src/models/purchase_prediction/purchase_predictor.py
-python src/models/churn_prediction/churn_predictor.py
-python src/models/recommendation/recommender.py
-python src/models/price_optimization/price_optimizer.py
+python -m uvicorn retail_v2.api:app --host 127.0.0.1 --port 8001
 ```
 
----
+Dashboard:
 
-## 🚀 Usage
+http://127.0.0.1:8001
 
-### **Start the API Server**
+API documentation:
+
+http://127.0.0.1:8001/api/docs
+
+## Docker Deployment
+
+After generating the analytical artifacts on the host machine:
+
 ```bash
-python src/api/main.py
+docker compose -f compose.v2.yaml up -d --build
 ```
-API will be available at: `http://localhost:8000`  
-Interactive docs: `http://localhost:8000/docs`
 
-### **Launch Dashboards**
+The runtime server exposes the dashboard at
+`http://127.0.0.1:8001`.
 
-**Executive Dashboard:**
+The container runs as a non-root user and mounts generated reports
+and feature artifacts read-only.
+
+Health and artifact readiness are exposed independently:
+
+```text
+/api/health
+/api/readiness
+```
+
+Raw datasets and trained models are not bundled into the image.
+
+To stop the application:
+
 ```bash
-streamlit run src/dashboard/executive_dashboard.py
+docker compose -f compose.v2.yaml down
 ```
 
-**ML Analytics Dashboard:**
+## Testing
+
+Run the test suite:
+
 ```bash
-streamlit run src/dashboard/ml_analytics_dashboard.py
+python -m pytest tests/ -q
 ```
 
-**Product Intelligence Dashboard:**
+Run linting:
+
 ```bash
-streamlit run src/dashboard/product_intelligence.py
+ruff check retail_v2/ tests/
 ```
 
----
+Run the Linux containerized test suite:
 
-## 📚 API Documentation
+```bash
+docker build --target test -t retail-intelligence:test .
 
-### **Base URL**
-```
-http://localhost:8000/api/v1
-```
-
-### **Endpoints**
-
-#### **Customer Segmentation**
-```http
-POST /segment
-Content-Type: application/json
-
-{
-  "customer_id": "CUST000001"
-}
+docker run --rm retail-intelligence:test
 ```
 
-#### **Purchase Prediction**
-```http
-POST /purchase-predict
-Content-Type: application/json
+The CI workflow validates dependencies, linting, automated tests,
+the pipeline entry point, non-root execution, and runtime startup.
 
-{
-  "customer_id": "CUST000001"
-}
+## Repository Structure
+
+```text
+retail_v2/
+    ingestion.py
+    warehouse.py
+    analytics_benchmark.py
+    quality_evaluation.py
+    customer_intelligence.py
+    retention.py
+    recommendation.py
+    forecasting.py
+    model_monitoring.py
+    pipeline.py
+    api.py
+    dashboard.html
+
+tests/
+docs/
+    evaluation/
+    executive-dashboard.png
+    customer-intelligence.png
+    retention-dashboard.png
+    model-monitoring.png
+
+data/
+    raw/
+    processed/
+    features/
+
+reports/
+models/
+
+Dockerfile
+compose.v2.yaml
+requirements-v2.txt
+requirements-v2-dev.txt
+requirements-v2-linux.lock
+.github/workflows/ci.yml
 ```
 
-#### **Churn Prediction**
-```http
-POST /churn-predict
-Content-Type: application/json
+The original V1 implementation is preserved in the `src/`
+directory. The updated V2 platform is independently implemented
+and evaluated in `retail_v2/`.
 
-{
-  "customer_id": "CUST000001"
-}
-```
+## Evaluation Evidence
 
-#### **Product Recommendations**
-```http
-POST /recommend
-Content-Type: application/json
+The aggregate reports supporting the documented results are
+available in [docs/evaluation](docs/evaluation).
 
-{
-  "customer_id": "CUST000001",
-  "n_recommendations": 5
-}
-```
+Generated datasets, customer-level predictions, and model binaries
+are excluded from version control.
 
-#### **Price Optimization**
-```http
-POST /optimize-price
-Content-Type: application/json
+## Limitations
 
-{
-  "product_id": "PROD00001"
-}
-```
+- Evaluation uses historical retail records from 2009–2011.
+- Local performance results depend on hardware and software configuration.
+- Exact duplicate candidates are handled through explicit modeling policies,
+  rather than automatically assumed to be incorrect records.
+- Offline predictions do not establish causal business impact.
+- Historical forecast and retention predictions cannot represent current demand.
+- The application is a local, read-only analytical demonstration.
+- Public deployment would require additional authentication, authorization,
+  operational monitoring, and security review.
 
-**Full API Documentation**: Visit `http://localhost:8000/docs` when API is running
-
----
-
-## 📊 Dashboards
-
-### **Executive Dashboard**
-- Revenue trends and KPIs
-- Customer segmentation analysis
-- Order volume and patterns
-- Product category performance
-
-### **ML Analytics Dashboard**
-- Model performance metrics
-- Feature importance analysis
-- Prediction distributions
-- Model comparison
-
-### **Product Intelligence Dashboard**
-- Product catalog analytics
-- Pricing insights
-- Inventory management
-- Category performance
-
----
-
-## 📁 Project Structure
-```
-ecommerce-intelligence-platform/
-│
-├── data/                          # Data storage
-│   ├── raw/                       # Raw data files
-│   ├── processed/                 # Cleaned data
-│   └── features/                  # Engineered features
-│
-├── src/                           # Source code
-│   ├── config/                    # Configuration
-│   ├── data_processing/           # ETL pipelines
-│   ├── models/                    # ML models
-│   │   ├── segmentation/
-│   │   ├── purchase_prediction/
-│   │   ├── churn_prediction/
-│   │   ├── recommendation/
-│   │   └── price_optimization/
-│   ├── api/                       # FastAPI application
-│   └── dashboard/                 # Streamlit dashboards
-│
-├── models/                        # Saved model files
-├── notebooks/                     # Jupyter notebooks
-├── tests/                         # Test suite
-├── scripts/                       # Utility scripts
-├── docs/                          # Documentation
-│
-├── requirements.txt               # Python dependencies
-├── README.md                      # This file
-├── LICENSE                        # MIT License
-└── .gitignore                     # Git ignore rules
-```
-
----
-
-## 📈 Performance Metrics
-
-### **Model Performance**
-
-| Model | Algorithm | Accuracy/Score | Key Metric |
-|-------|-----------|----------------|------------|
-| Customer Segmentation | K-Means | - | Silhouette: 0.332 |
-| Purchase Prediction | XGBoost | 100% | ROC-AUC: 1.000 |
-| Churn Prediction | Random Forest | 100% | ROC-AUC: 1.000 |
-| Recommendations | Collaborative Filtering | - | Coverage: 43.2% |
-| Price Optimization | Ridge Regression | R²: 1.000 | MAE: $0.63 |
-
-### **System Performance**
-- **API Response Time**: <100ms average
-- **Data Processing**: 25,000+ records in <5 seconds
-- **Model Inference**: <50ms per prediction
-- **Dashboard Load Time**: <2 seconds
-
----
-
-## 🔮 Future Enhancements
-
-### **Planned Features**
-- [ ] Real-time streaming data processing with Apache Kafka
-- [ ] Deep learning models for image-based product recommendations
-- [ ] A/B testing framework for model comparison
-- [ ] Customer lifetime value (CLV) prediction
-- [ ] Inventory demand forecasting
-- [ ] Fraud detection system
-- [ ] Multi-language support for dashboards
-- [ ] Mobile app integration
-- [ ] Kubernetes deployment
-- [ ] CI/CD pipeline with GitHub Actions
-
-### **Scalability Improvements**
-- [ ] Distributed model training with Ray
-- [ ] Feature store implementation (Feast)
-- [ ] Model serving with TensorFlow Serving
-- [ ] Redis caching layer
-- [ ] Horizontal API scaling
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👤 Author
+## Author
 
 **Priyanshu Patra**
 
-- GitHub: [01Priyanshu](https://github.com/01Priyanshu)
-- LinkedIn: [priyanshu-patra-01gg](https://linkedin.com/in/priyanshu-patra-01gg)
-- Email: priyanshupatra22072002@gmail.com
+MS Data Science, Analytics & Engineering
+Arizona State University
 
----
-
-## 🙏 Acknowledgments
-
-- Built during Winter Break 2025 as a portfolio project
-- Inspired by real-world e-commerce analytics platforms
-- Powered by open-source technologies
-
----
-
-## 📞 Contact & Support
-
-For questions, suggestions, or collaboration opportunities:
-- 📧 Email: priyanshupatra22072002@gmail.com
-- 💼 LinkedIn: [priyanshu-patra-01gg](https://linkedin.com/in/priyanshu-patra-01gg)
-- 🐛 Issues: [GitHub Issues](https://github.com/01Priyanshu/ecommerce-intelligence-platform/issues)
-
----
-
-<div align="center">
-
-**⭐ Star this repository if you found it helpful!**
-
-Made with ❤️ and ☕ by Priyanshu Patra
-
-</div>
+[GitHub](https://github.com/01Priyanshu) |
+[LinkedIn](https://www.linkedin.com/in/priyanshu-patra-01gg/) |
+[Portfolio](https://01priyanshu.github.io/Priyanshu-Patra/)

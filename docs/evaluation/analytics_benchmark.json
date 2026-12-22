@@ -1,0 +1,169 @@
+{
+  "dataset_rows": 1067371,
+  "repeats_per_workload": 10,
+  "duckdb_threads": 4,
+  "pandas_load_seconds": 0.1152,
+  "benchmark_method": "Warmed local workload latency with result materialization. Loading and warehouse construction excluded.",
+  "workloads": {
+    "sales_summary": {
+      "results_verified": true,
+      "returned_rows": 1,
+      "pandas_median_ms": 119.812,
+      "duckdb_median_ms": 3.329,
+      "speedup": 35.991,
+      "latency_reduction_pct": 97.22,
+      "pandas_runs_ms": [
+        128.057,
+        127.849,
+        132.284,
+        118.545,
+        119.307,
+        133.3,
+        117.537,
+        120.317,
+        118.796,
+        115.159
+      ],
+      "duckdb_runs_ms": [
+        3.762,
+        3.031,
+        3.429,
+        2.861,
+        3.285,
+        2.777,
+        3.439,
+        2.811,
+        3.648,
+        3.373
+      ]
+    },
+    "country_sales": {
+      "results_verified": true,
+      "returned_rows": 43,
+      "pandas_median_ms": 152.083,
+      "duckdb_median_ms": 6.846,
+      "speedup": 22.215,
+      "latency_reduction_pct": 95.5,
+      "pandas_runs_ms": [
+        151.145,
+        152.995,
+        182.728,
+        153.584,
+        149.722,
+        154.425,
+        151.171,
+        150.158,
+        160.197,
+        149.805
+      ],
+      "duckdb_runs_ms": [
+        6.83,
+        6.493,
+        8.766,
+        6.688,
+        7.062,
+        7.275,
+        7.63,
+        6.632,
+        6.862,
+        6.656
+      ]
+    },
+    "product_sales": {
+      "results_verified": true,
+      "returned_rows": 4916,
+      "pandas_median_ms": 158.526,
+      "duckdb_median_ms": 9.872,
+      "speedup": 16.058,
+      "latency_reduction_pct": 93.77,
+      "pandas_runs_ms": [
+        154.854,
+        151.78,
+        163.131,
+        164.076,
+        162.982,
+        155.012,
+        159.233,
+        157.819,
+        153.749,
+        161.46
+      ],
+      "duckdb_runs_ms": [
+        9.382,
+        8.821,
+        10.905,
+        11.04,
+        10.43,
+        10.22,
+        10.044,
+        9.025,
+        9.7,
+        8.7
+      ]
+    },
+    "customer_sales": {
+      "results_verified": true,
+      "returned_rows": 5878,
+      "pandas_median_ms": 160.074,
+      "duckdb_median_ms": 8.621,
+      "speedup": 18.568,
+      "latency_reduction_pct": 94.61,
+      "pandas_runs_ms": [
+        159.764,
+        157.901,
+        160.385,
+        161.53,
+        168.086,
+        174.433,
+        165.83,
+        153.74,
+        158.759,
+        153.928
+      ],
+      "duckdb_runs_ms": [
+        8.374,
+        7.978,
+        10.912,
+        9.734,
+        8.868,
+        8.175,
+        8.337,
+        9.312,
+        9.161,
+        7.816
+      ]
+    },
+    "monthly_sales": {
+      "results_verified": true,
+      "returned_rows": 25,
+      "pandas_median_ms": 671.31,
+      "duckdb_median_ms": 19.968,
+      "speedup": 33.619,
+      "latency_reduction_pct": 97.03,
+      "pandas_runs_ms": [
+        661.374,
+        658.049,
+        710.31,
+        674.821,
+        667.799,
+        685.733,
+        702.025,
+        664.158,
+        675.138,
+        664.274
+      ],
+      "duckdb_runs_ms": [
+        19.802,
+        19.414,
+        23.926,
+        19.445,
+        20.032,
+        19.581,
+        19.905,
+        27.252,
+        22.662,
+        20.315
+      ]
+    }
+  }
+}
